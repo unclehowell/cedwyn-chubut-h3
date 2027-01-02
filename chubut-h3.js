@@ -14,7 +14,8 @@ var n=0,iv=setInterval(function(){if(both()||++n>150){clearInterval(iv);var h=d.
 d.addEventListener("ghf-lang-change",function(){setTimeout(both,0);});
 })();
 
-/* v0.3.0 (27 Dec 2026): map and controls only, per the 23 Dec purge — but working.
+/* v0.3.1 (1 Jan 2027): the outline fetch uses a literal fetch("data/outline.json?v=0.1.0") so the estate build keeps the file as a plain file; it had been dropped from the deploy (404).
+   v0.3.0 (27 Dec 2026): map and controls only, per the 23 Dec purge — but working.
    Tapping a field opens its detail in a map popup (the purge had removed the panel
    the click wrote into, so taps did nothing). One map, Chubut coast / Llandough
    switch. Outline and catalogue slice are cached on the visitor's device and used
@@ -115,11 +116,11 @@ function setSide(side){
  if(DATA&&map)renderSide(true);
 }
 /* Device cache: fresh copy when the network answers, last good copy when it does not. */
-function cachedJSON(url,key){
- return fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
- .then(function(j){try{localStorage.setItem(key,JSON.stringify(j));}catch(e){}return j;})
+function cachedJSONLiteral(){
+ return fetch("data/outline.json?v=0.1.0").then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+ .then(function(j){try{localStorage.setItem("ch3-outline-v0.1.0",JSON.stringify(j));}catch(e){}return j;})
  .catch(function(){
-  try{var s=localStorage.getItem(key);if(s)return JSON.parse(s);}catch(e){}
+  try{var s=localStorage.getItem("ch3-outline-v0.1.0");if(s)return JSON.parse(s);}catch(e){}
   return null;
  });
 }
@@ -151,7 +152,7 @@ function start(){
   else if(el.requestFullscreen)el.requestFullscreen();
  });
  d.addEventListener("fullscreenchange",function(){setTimeout(function(){map.invalidateSize();},80);});
- cachedJSON("data/outline.json?v=0.1.0","ch3-outline-v0.1.0").then(function(j){
+ cachedJSONLiteral().then(function(j){
   var st=d.getElementById("h3stat");
   if(!j){if(st)st.textContent="The outline could not be loaded. Check your connection and reload.";return;}
   DATA=j;renderSide(true);

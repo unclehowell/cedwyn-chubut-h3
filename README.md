@@ -12,6 +12,8 @@ git clone --depth 1 https://github.com/unclehowell/cedwyn-chubut-h3.git
 
 ## Where to send changes (read this first)
 
+Agent and pull request rules are in [agent.md](agent.md): update the open PR, never open a parallel PR, include CHANGELOG/README/agent.md, state the rollback, show the Cloudflare preview to the owner before deploy, and merge only with owner approval.
+
 The authoritative `split-repos.json` in `unclehowell/cedwyn` lists this app as `mode: split-repo` and `deploy: repo`. **This repository's `main` branch is the app source of truth.**
 
 1. Make app changes on a feature branch in this repository.

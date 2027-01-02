@@ -18,6 +18,13 @@ These rules apply to every agent that changes this repository. Only the owner ca
 - Keep the version in `VERSION`, `CHANGELOG.md`, the page footer and asset query strings the same.
 - Never merge, deploy, publish, email or pay without owner approval.
 
+## Preview
+
+- Preview for PR #10: separate Cloudflare Worker `chubut-h3-preview-pr10` at https://chubut-h3-preview-pr10.righteous.workers.dev/ . It serves the PR #10 page files; `/_cedwyn/*` is proxied from the apex site so the shared header and theme load.
+- Verified externally on 2 Jan 2027: page renders v0.3.1, `data/outline.json?` answers 200, `data/slice.json` answers 200, shared header loads.
+- The preview is not the live site. Present it to the owner before deploy.
+- Rollback: delete Worker `chubut-h3-preview-pr10` in Cloudflare. No repo data or settings change.
+
 ## Mirror and settings
 
 - Do not change repository settings directly.
